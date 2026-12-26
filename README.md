@@ -1,24 +1,19 @@
 # zig-kafka
 
-A distributed message queue built from scratch in Zig. Designed for high performance and educational exploration of distributed systems.
+A small Zig exercise in TCP networking. It was meant to grow into a distributed message queue, but stopped at the first step. **It is no longer worked on.**
 
-## Features
+## What it does
 
-- **Custom Binary Protocol:** Lightweight, length-prefixed TCP messaging for fast serialization and safe data boundaries.
-- **Distributed Architecture:** Clear separation of concerns with dedicated `Admin` (Broker), `Producer`, and `Consumer` nodes.
-- **Asynchronous I/O:** Leverages Linux `io_uring` (via `std.os.linux.IoUring`) for high-throughput, completion-based non-blocking network operations.
-- **Topic & Group Management:** Built-in support for message routing via topics and consumer group isolation.
+The server accepts one client on `127.0.0.1:1234`, reads one message, sends it back and exits. A message is one length byte followed by the text, so it can be at most 255 bytes long. Networking goes through Zig's `std.Io`.
 
-## Prerequisites
+There are no topics, consumer groups, storage or replication.
 
-- **Zig:** `0.16.0 (master version)`
-- **Environment:** A Linux environment (or WSL on Windows) is required to utilize the `io_uring` async I/O capabilities.
+## Run it
 
-## Getting Started
-
-Clone the repository and build the project from the `main` branch:
+Needs Zig 0.16.0.
 
 ```bash
-git clone -b main [https://github.com/RainyinSaigon/zig-kafka.git](https://github.com/RainyinSaigon/zig-kafka.git)
-cd zig-kafka
 zig build
+./zig-out/bin/zig_kafka server    # first terminal
+./zig-out/bin/zig_kafka client    # second terminal: type a line and press Enter
+```
